@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comisiones gratis — @moth.lens</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #1c1c1c;
+    --text: #4a4a4a;
+    --soft: #9a9a9a;
+    --line: #e4e4e4;
+    --wash: #f6f6f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 96px 28px 110px;
+  }
+
+  .hand { font-family: 'Caveat', 'Bradley Hand', cursive; }
+
+  /* Header */
+  header { text-align: center; margin-bottom: 72px; }
+
+  .handle-top {
+    font-size: 1.5rem;
+    color: var(--soft);
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Caveat', 'Bradley Hand', cursive;
+    font-weight: 700;
+    font-size: clamp(3.4rem, 11vw, 5rem);
+    line-height: 1;
+    color: #8a8a8a;
+    margin-bottom: 14px;
+  }
+
+  .subtitle {
+    max-width: 420px;
+    margin: 0 auto;
+    color: var(--text);
+  }
+
+  /* Drawings */
+  .subjects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 80px;
+  }
+
+  .subject { text-align: center; }
+
+  .subject .pic {
+    aspect-ratio: 1;
+    background: var(--wash);
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .subject svg { width: 62%; height: 62%; }
+
+  .subject span {
+    font-size: 1.45rem;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 44px;
+  }
+
+  .tab {
+    appearance: none;
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    margin-bottom: -1px;
+    padding: 0 2px 12px;
+    font-family: 'Source Serif 4', serif;
+    font-size: .95rem;
+    font-weight: 400;
+    letter-spacing: .02em;
+    color: var(--soft);
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+  }
+
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tab:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+  .panel[hidden] { display: none; }
+
+  .intro { text-align: center; margin-bottom: 40px; }
+
+  /* Clauses */
+  .clauses { list-style: none; counter-reset: c; }
+
+  .clauses li {
+    counter-increment: c;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 8px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .clauses li:last-child { border-bottom: 1px solid var(--line); }
+
+  .clauses li::before {
+    content: counter(c);
+    font-family: 'Caveat', cursive;
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--soft);
+  }
+
+  .clauses strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .clauses p { font-size: .98rem; }
+
+  /* Request */
+  .request { text-align: center; }
+  .request p { margin-bottom: 20px; }
+  .request .tip { font-size: .92rem; color: var(--soft); margin-top: 36px; }
+
+  .cta {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 40px 10px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    transition: background .2s, color .2s;
+  }
+
+  .cta:hover, .cta:focus-visible { background: var(--ink); color: var(--bg); outline: none; }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .page { padding: 64px 22px 80px; }
+    .subjects { gap: 12px; }
+    .tabs { gap: 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="page">
+
+  <header>
+    <span class="handle-top hand">@moth.lens</span>
+    <h1>Comisiones gratis</h1>
+    <p class="subtitle">Un dibujo hecho a mano de algo que no quieres olvidar.</p>
+  </header>
+
+  <div class="subjects">
+    <div class="subject">
+      <div class="pic">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#4a4a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M25 47 L26 25 Q27 21 31 23 L45 33 Z" fill="#ffffff"/>
+          <path d="M75 47 L74 25 Q73 21 69 23 L55 33 Z" fill="#ffffff"/>
+          <ellipse cx="50" cy="58" rx="31" ry="26" fill="#ffffff"/>
+          <circle cx="39" cy="57" r="2.4" fill="#4a4a4a" stroke="none"/>
+          <circle cx="61" cy="57" r="2.4" fill="#4a4a4a" stroke="none"/>
+          <path d="M46 64 Q48 67 50 64 Q52 67 54 64"/>
+          <ellipse cx="32" cy="65" rx="4.5" ry="2.8" fill="#dcdcdc" stroke="none"/>
+          <ellipse cx="68" cy="65" rx="4.5" ry="2.8" fill="#dcdcdc" stroke="none"/>
+        </svg>
+      </div>
+      <span class="hand">Mascotas</span>
+    </div>
+    <div class="subject">
+      <div class="pic">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#4a4a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 86 Q24 63 50 63 Q76 63 76 86 Z" fill="#ffffff"/>
+          <circle cx="50" cy="40" r="17" fill="#ffffff"/>
+          <path d="M33 42 Q30 20 50 20 Q70 20 67 42 Q66 30 50 31 Q34 30 33 42 Z" fill="#cfcfcf"/>
+          <circle cx="44" cy="43" r="1.8" fill="#4a4a4a" stroke="none"/>
+          <circle cx="56" cy="43" r="1.8" fill="#4a4a4a" stroke="none"/>
+          <path d="M47 49 Q50 52 53 49"/>
+          <ellipse cx="40" cy="48" rx="3.2" ry="2" fill="#dcdcdc" stroke="none"/>
+          <ellipse cx="60" cy="48" rx="3.2" ry="2" fill="#dcdcdc" stroke="none"/>
+        </svg>
+      </div>
+      <span class="hand">Personas</span>
+    </div>
+    <div class="subject">
+      <div class="pic">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#4a4a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="75" cy="27" r="10" fill="#cfcfcf"/>
+          <path d="M16 28 Q19 22 25 25 Q30 20 35 27 Q38 28 36 31 L16 31 Q13 30 16 28 Z" fill="#ffffff"/>
+          <path d="M12 82 Q38 78 43 48 Q50 36 57 48 Q62 78 88 82 Z" fill="#ffffff"/>
+          <path d="M43 48 Q50 36 57 48 Q53 52 50 49 Q47 52 43 48 Z" fill="#cfcfcf"/>
+          <path d="M14 89 Q32 85 50 89 Q68 93 86 89"/>
+        </svg>
+      </div>
+      <span class="hand">Paisajes</span>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Información de las comisiones">
+    <button class="tab" role="tab" id="tab-clausulas" aria-controls="panel-clausulas" aria-selected="true">Cláusulas</button>
+    <button class="tab" role="tab" id="tab-solicitar" aria-controls="panel-solicitar" aria-selected="false" tabindex="-1">Cómo solicitar</button>
+  </div>
+
+  <section class="panel" role="tabpanel" id="panel-clausulas" aria-labelledby="tab-clausulas">
+    <p class="intro">Al solicitar una comisión aceptas estas condiciones.</p>
+    <ol class="clauses">
+      <li>
+        <div>
+          <strong>Un solo dibujo por persona</strong>
+          <p>Cada persona puede pedir únicamente un dibujo.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Todo tipo de imágenes</strong>
+          <p>Se permiten mascotas, personas y paisajes.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Tiempo de espera</strong>
+          <p>Mínimo 3 días hábiles. Puede ser más según la dificultad del dibujo.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Uso en mi portafolio</strong>
+          <p>El dibujo debe quedar sujeto a uso en mi portafolio, sin excepción.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="panel request" role="tabpanel" id="panel-solicitar" aria-labelledby="tab-solicitar" hidden>
+    <p>Háblame por mensaje directo en Instagram. Yo me pondré en contacto contigo apenas pueda.</p>
+    <a class="cta" href="https://instagram.com/moth.lens" target="_blank" rel="noopener">@moth.lens</a>
+    <p class="tip">Elige una imagen clara y con buena luz.</p>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (n) { e.preventDefault(); select(n); n.focus(); }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
